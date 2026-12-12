@@ -6,15 +6,35 @@ import './App.css'
 
 // let counter=5;
 function App() {
-  let [counter,setCounter]=useState(5);
+let [counter,setCounter]=useState(5);
 const addValue=()=>{
-  counter=counter+1;
-  setCounter(counter);
-  console.log("clicked",counter);
+  // counter=counter+1;
+
+
+  // setCounter(counter+1);
+  // setCounter(counter+1);
+  // setCounter(counter+1);     //{ISS trah krne pe ek sath 3 bar counter update nhi hoga kyuki ye sara ek  group of similar work (called batches) hai jo ek ek krke hi update hoga }
+
+
+
+
+  setCounter(prevCounter=>prevCounter+1); //prevCounter phle wale updated counter ki value leta hai fir usko update krta hai jisse har step me cunter update hote rhta hai to iss trh likhne se ek sath 4 bar counter update ho jayega !!
+  setCounter(prevCounter=>prevCounter+1);
+  setCounter(prevCounter=>prevCounter+1);
+  setCounter(prevCounter=>prevCounter+1);
+  // if(counter<=20){
+  // setCounter(counter);
+  //  }else{
+  //   setCounter(5);
+  //  }
 }
 const removeValue=()=>{
   counter=counter-1;
+  if(counter>=0){
   setCounter(counter);
+  }else{
+    setCounter(0);
+  }
 }
   return (
     <>
